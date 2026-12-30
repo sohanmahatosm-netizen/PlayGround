@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#101a1c" />
+  <link rel="icon" href="data:," />
+  <title>TOUGE // Midnight Run</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <main id="game">
+    <canvas id="scene" aria-label="3D mountain road racing game"></canvas>
+    <div class="grain"></div>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Togue home"><span class="brand-mark">T</span><span>TOUGE<span class="brand-dot">.</span><small>MIDNIGHT RUN</small></span></a>
+      <div class="run-label"><i></i> HAKONE · JAPAN <span class="run-divider">/</span> STAGE 01</div>
+      <button id="soundBtn" class="sound-btn" aria-label="Toggle sound"><span class="sound-icon">♪</span><span>SOUND <b id="soundState">OFF</b></span></button>
+    </header>
+
+    <section class="hud" id="hud" aria-live="polite">
+      <div class="speed-block"><div class="speed-caption"><span>LIVE SPEED</span><span class="speed-unit">KM/H</span></div><div class="speed-value"><span id="speed">000</span><small>km/h</small></div><div class="speed-meter"><i id="speedMeter"></i></div></div>
+      <div class="drift-block"><span class="tiny-label">DRIFT SCORE</span><strong id="score">000000</strong><span class="combo" id="combo">READY TO RUN</span></div>
+      <div class="stage-block"><span class="tiny-label">YOUR RUN</span><strong id="distance">00.0 <small>KM</small></strong><div class="stage-progress"><i id="progress"></i></div><span class="stage-note">HAIRPINS AHEAD</span></div>
+    </section>
+
+    <div class="gear" id="gear">1<span>GEAR</span></div>
+    <div class="road-callout" id="roadCallout"><span class="callout-line"></span><span>HAIRPIN<br><b>LEFT</b></span></div>
+    <div class="mini-map"><div class="map-title">ROUTE <span>箱根</span></div><svg viewBox="0 0 120 90" aria-label="Track map"><path class="map-route" d="M15 66 C8 48 27 44 24 29 C21 14 42 13 48 28 C53 40 33 49 43 60 C54 72 69 55 68 42 C66 26 86 13 98 27 C112 43 87 49 88 64 C89 79 105 74 108 64"/><circle id="mapDot" cx="15" cy="66" r="3.5"/></svg><div class="map-bottom"><span><i></i> 8.4 KM</span><span>ALT <b>840M</b></span></div></div>
+
+    <div class="start-screen" id="startScreen">
+      <div class="start-art"></div>
+      <div class="start-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> JAPAN · HAKONE MOUNTAIN PASS</div>
+        <h1>OWN THE<br><em>DOWNHILL.</em></h1>
+        <p class="intro">One road. A hundred corners.<br>Make every slide count.</p>
+        <div class="start-meta"><span><b>01</b> / 03 <small>STAGES</small></span><span><b>8.4</b> KM <small>ROUTE</small></span><span><b>∞</b> STYLE <small>YOUR LINE</small></span></div>
+        <button id="startBtn" class="start-btn"><span>START YOUR RUN</span><b>↗</b></button>
+        <div class="controls-hint"><span>W <b>ACCELERATE</b></span><span>A D <b>STEER</b></span><span>SPACE <b>HAND BRAKE</b></span></div>
+      </div>
+      <div class="hero-side"><span class="vertical-jp">峠 · 夜走</span><span class="hero-index">35°13' N<br>139°02' E</span></div>
+    </div>
+
+    <div class="finish-screen hidden" id="finishScreen"><div class="finish-card"><span class="eyebrow">STAGE COMPLETE · HAKONE</span><h2>RUN<br><em>COMPLETE.</em></h2><p>You made the mountain yours.</p><div class="finish-score"><span>FINAL DRIFT SCORE</span><b id="finalScore">000000</b></div><button id="restartBtn" class="start-btn"><span>DRIVE AGAIN</span><b>↻</b></button></div></div>
+
+    <div class="mobile-controls" id="mobileControls"><button data-control="left" aria-label="Steer left">◀</button><button data-control="brake" class="handbrake" aria-label="Handbrake">DRIFT</button><button data-control="right" aria-label="Steer right">▶</button><button data-control="gas" class="gas" aria-label="Accelerate">▲</button></div>
+    <div class="bottom-note"><span>DRIVE THE LINE. NOT THE LIMIT.</span><span>NO. 86 <i>—</i> AKINA CLUB</span></div>
+    <div class="toast" id="toast">CLEAN LINE <span>+100</span></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
